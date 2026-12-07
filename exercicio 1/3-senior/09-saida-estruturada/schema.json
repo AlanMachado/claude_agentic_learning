@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RelatorioDependencias",
+  "type": "object",
+  "required": ["status", "projeto", "dependencias", "nao_declaradas", "erros"],
+  "additionalProperties": false,
+  "properties": {
+    "status": { "enum": ["ok", "parcial", "erro"] },
+    "projeto": { "type": "string" },
+    "dependencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nome", "versao_declarada", "usada", "arquivos"],
+        "additionalProperties": false,
+        "properties": {
+          "nome": { "type": "string" },
+          "versao_declarada": { "type": "string" },
+          "usada": { "type": "boolean" },
+          "arquivos": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "nao_declaradas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["modulo", "arquivos"],
+        "additionalProperties": false,
+        "properties": {
+          "modulo": { "type": "string" },
+          "arquivos": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "erros": { "type": "array", "items": { "type": "string" } }
+  }
+}
